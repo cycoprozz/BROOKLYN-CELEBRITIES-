@@ -1,0 +1,11 @@
+<script>
+  const API_BASE = 'https://YOUR_API_DOMAIN';
+  async function bslCreateCheckout(lines, email){
+    const r = await fetch(API_BASE + '/api/create-checkout', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({lines, email})
+    });
+    const data = await r.json();
+    if(data && data.checkout && data.checkout.webUrl) window.location = data.checkout.webUrl;
+    else console.log('Checkout error', data);
+  }
+</script>

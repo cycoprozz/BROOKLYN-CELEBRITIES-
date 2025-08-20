@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "BSL API Bridge",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/health"
+      }
+    },
+    {
+      "name": "Products",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/products"
+      }
+    },
+    {
+      "name": "Collections",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/collections"
+      }
+    },
+    {
+      "name": "Create Checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/create-checkout",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"lines\": [{\"variantId\": \"gid://shopify/ProductVariant/123\", \"quantity\": 1}], \"email\": \"test@example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/customer",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@example.com\", \"first_name\": \"Test\", \"last_name\": \"User\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Draft Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/draft-order",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@example.com\", \"line_items\": [{\"variant_id\": 1234567890, \"quantity\": 1}]}"
+        }
+      }
+    },
+    {
+      "name": "Webhook Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/webhooks/health"
+      }
+    },
+    {
+      "name": "HubSpot Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/hubspot/health"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
